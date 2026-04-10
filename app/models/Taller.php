@@ -21,12 +21,22 @@ class Taller
 
     public function getAllDisponibles()
     {
+        $sql = "SELECT * FROM talleres WHERE cupo_disponible > 0";
 
+        $result = $this->conn->query($sql);
+
+        $talleres = [];
+
+        while ($row = $result->fetch_assoc()) {
+            $talleres[] = $row;
+        }
+
+        return $talleres;
     }
 
     public function getById($id)
     {
-    
+
     }
 
     public function descontarCupo($tallerId)

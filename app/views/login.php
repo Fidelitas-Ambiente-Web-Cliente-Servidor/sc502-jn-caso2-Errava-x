@@ -12,11 +12,11 @@
     <script src="public/js/auth.js"></script>
 </head>
 
-<body class="container mt-5">
+<body class="container bg-dark text-white ">
 
-    <h2>Login</h2>
+    <h2 class="text-center mt-5">Login</h2>
 
-    <form id="formLogin">
+    <form id="formLogin" class="align-middle">
         <input
             class="form-control mb-2"
             name="username"
@@ -30,10 +30,10 @@
             id="password"
             placeholder="Contraseña">
 
-        <button type="submit" class="btn btn-primary">
+        <button type="submit" class="btn btn-primary col-3  mx-auto">
             Ingresar
         </button>
-        <a href="index.php?page=registro" class="btn btn-secondary">Registrarse</a>
+        <a href="index.php?page=registro" class="btn btn-secondary col-3 mx-auto">Registrarse</a>
     </form>
 
 

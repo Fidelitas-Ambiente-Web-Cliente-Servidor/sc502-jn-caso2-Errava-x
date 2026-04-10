@@ -15,6 +15,7 @@ class AdminController
         $db = $database->connect();
         $this->solicitudModel = new Solicitud($db);
         $this->tallerModel = new Taller($db);
+
     }
 
     public function solicitudes()
@@ -23,37 +24,42 @@ class AdminController
             header('Location: index.php?page=login');
             return;
         }
+        $solicitudes = $this->solicitudModel->getAll();
         require __DIR__ . '/../views/admin/solicitudes.php';
     }
+
     
-    // Aprobar solicitud
     public function aprobar()
     {
+        header('Content-Type: application/json');
         if (!isset($_SESSION['id']) || $_SESSION['rol'] !== 'admin') {
             echo json_encode(['success' => false, 'error' => 'No autorizado']);
             return;
         }
-        
-        $solicitudId = $_POST['id_solicitud'] ?? 0;
-        
+
+        $id = $_POST['id'] ?? 0;
+
         try {
-            
+            $this->solicitudModel->aprobar($id);
             echo json_encode(['success' => true]);
-            
+
         } catch (Exception $e) {
             echo json_encode(['success' => false, 'error' => $e->getMessage()]);
         }
     }
+
+
     public function rechazar()
     {
+        header('Content-Type: application/json');
         if (!isset($_SESSION['id']) || $_SESSION['rol'] !== 'admin') {
             echo json_encode(['success' => false, 'error' => 'No autorizado']);
             return;
         }
-        
-        $solicitudId = $_POST['id_solicitud'] ?? 0;
-        
-        if ($this->solicitudModel->rechazar($solicitudId)) {
+
+        $id = $_POST['id'] ?? 0;
+
+        if ($this->solicitudModel->rechazar($id)) {
             echo json_encode(['success' => true]);
         } else {
             echo json_encode(['success' => false, 'error' => 'Error al rechazar']);

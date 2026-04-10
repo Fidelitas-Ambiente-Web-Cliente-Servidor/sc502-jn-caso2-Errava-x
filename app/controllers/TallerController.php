@@ -23,7 +23,11 @@ class TallerController
             header('Location: index.php?page=login');
             return;
         }
-        require __DIR__ . '/../views/taller/listado.php';
+
+    $talleres = $this->tallerModel->getAllDisponibles();
+
+    require __DIR__ . '/../views/taller/listado.php';
+        
     }
     
     public function getTalleresJson()

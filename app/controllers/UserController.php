@@ -59,7 +59,7 @@ class UserController
 
     public function logout()
     {
-        session_destroy();
-        echo json_encode(['response' => "00", 'message' => "Sesión cerrada"]);
+        session_destroy();        
+        require __DIR__ . '/../views/login.php';
     }
 }
