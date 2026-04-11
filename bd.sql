@@ -1,5 +1,22 @@
 USE appdb;
+/*Este es el query del sp_listar_solicitudes_detalladas 
+que estoy usando en el modelo de solicitudes
 
+BEGIN
+    SELECT
+        s.id AS id_solicitud,
+        t.nombre AS nombre_taller,
+        t.id AS taller_id,
+        u.username AS nombre_usuario,
+        s.fecha_solicitud,
+        s.estado
+    FROM solicitudes s
+    INNER JOIN talleres t ON s.taller_id = t.id
+    INNER JOIN usuarios u ON s.usuario_id = u.id
+    ORDER BY s.fecha_solicitud DESC;
+END
+
+*/
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,

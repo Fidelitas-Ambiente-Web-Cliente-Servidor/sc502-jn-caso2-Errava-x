@@ -2,11 +2,15 @@ $(document).ready(function () {
 
     // APROBAR
     $(document).on('click', '.btn-aprobar', function () {
-        let id = $(this).data('id');
+        let id_solicitud = $(this).data('id');
+        let taller_id = $(this).data('taller')
+        
 
 
-        $.post('index.php?page=aprobar', {
-            id: id
+        $.post('index.php', {
+            option : 'aprobar',
+            id_solicitud: id_solicitud,
+            taller_id: taller_id
         }, function (res) {
 
             if (res.success) {
@@ -20,13 +24,17 @@ $(document).ready(function () {
     });
 
     // RECHAZAR
+   // APROBAR
     $(document).on('click', '.btn-rechazar', function () {
-        let id = $(this).data('id');
+        let id_solicitud = $(this).data('id');
+        let taller_id = $(this).data('taller')
 
-        $.post('index.php?page=rechazar', {
-            id: id
-        }, function (response) {
-            let res = JSON.parse(response);
+
+        $.post('index.php', {
+            option : 'rechazar',
+            id_solicitud: id_solicitud,
+            taller_id: taller_id
+        }, function (res) {
 
             if (res.success) {
                 alert('Solicitud rechazada');
@@ -34,7 +42,8 @@ $(document).ready(function () {
             } else {
                 alert(res.error);
             }
-        });
+
+        }, 'json');
     });
 
 });

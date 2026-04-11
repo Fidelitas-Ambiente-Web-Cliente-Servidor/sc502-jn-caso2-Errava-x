@@ -49,8 +49,16 @@ class TallerController
             return;
         }
         
-        $tallerId = $_POST['taller_id'] ?? 0;
+        $tallerId = $_POST['id'] ?? 0;
         $usuarioId = $_SESSION['id'];
+
+        try {
+            $this->solicitudModel->solicitar($tallerId, $usuarioId);
+            echo json_encode(['success' => true]);
+
+        } catch (Exception $e) {
+            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
+        }
 
     }
 }

@@ -37,6 +37,7 @@
 
     <main>
         <h2>Solicitudes pendientes de aprobación</h2>
+        <p>Si no carga probablemente no ha creado el SP que puse en el modelo</p>
 
         <div class="table-container table-responsive">
             <table class="table table-hover align-middle" id="tabla-solicitudes">
@@ -44,6 +45,7 @@
                     <tr>
                         <th>ID</th>
                         <th>Taller</th>
+                        <th>Taller ID</th>
                         <th>Solicitante</th>
                         <th>Fecha</th>
                         <th>Estado</th>
@@ -53,16 +55,17 @@
                 <tbody id="solicitudes-body">
                     <?php foreach ($solicitudes as $s) { ?>
                         <tr>
-                            <td class="id_solicitud"><?= $s['id'] ?></td>
-                            <td class="nombre_taller"><?= $s['taller_id'] ?></td>
-                            <td class="nombre_usuario"><?= $s['usuario_id'] ?></td>
+                            <td class="id_solicitud"><?= $s['id_solicitud'] ?></td>
+                            <td class="nombre_taller"><?= $s['nombre_taller'] ?></td>
+                            <td class="taller_id"><?= $s['taller_id'] ?></td>
+                            <td class="nombre_usuario"><?= $s['nombre_usuario'] ?></td>
                             <td class="fecha_solicitud"><?= $s['fecha_solicitud'] ?></td>
                             <td class="estado"><?= $s['estado'] ?></td>
                             <td>
-                                <button class="btn btn-success col-3 mx-auto btn-aprobar" data-id="<?= $s['id'] ?>">
+                                <button class="btn btn-success col-3 mx-auto btn-aprobar" data-id="<?= $s['id_solicitud']?>" data-taller="<?= $s['taller_id']?>">
                                     Aprobar
                                 </button>
-                                <button class="btn btn-danger col-3 mx-auto btn-rechazar" data-id="<?= $s['id'] ?>">
+                                <button class="btn btn-danger col-3 mx-auto btn-rechazar" data-id="<?= $s['id_solicitud']?>" data-taller="<?= $s['taller_id']?>">
                                     Rechazar
                                 </button>
                             </td>

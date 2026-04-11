@@ -41,11 +41,31 @@ class Taller
 
     public function descontarCupo($tallerId)
     {
-
+        error_log("tallerId: " . $tallerId);
+       $stmt = $this->conn->prepare(
+            "UPDATE talleres SET cupo_disponible = (cupo_disponible - 1)
+             WHERE id = ? AND cupo_disponible > 0"
+        );
+        $stmt->bind_param("i", $tallerId);
+        $stmt->execute();
+        
+        
+        $success = $stmt->affected_rows > 0;
+        return $success;
     }
 
     public function sumarCupo($tallerId)
     {
-
+        error_log("tallerId: " . $tallerId);
+       $stmt = $this->conn->prepare(
+            "UPDATE talleres SET cupo_disponible = (cupo_disponible + 1)
+             WHERE id = ? AND cupo_disponible < cupo_maximo"
+        );
+        $stmt->bind_param("i", $tallerId);
+        $stmt->execute();
+        
+        
+        $success = $stmt->affected_rows > 0;
+        return $success;
     }
 }

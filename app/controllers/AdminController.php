@@ -37,10 +37,12 @@ class AdminController
             return;
         }
 
-        $id = $_POST['id'] ?? 0;
+        $id_solicitud = $_POST['id_solicitud'] ?? 0;
+        $taller_id = $_POST['taller_id'] ?? 0;
 
         try {
-            $this->solicitudModel->aprobar($id);
+            $this->solicitudModel->aprobar($id_solicitud);
+            $this->tallerModel->descontarCupo($taller_id);
             echo json_encode(['success' => true]);
 
         } catch (Exception $e) {
@@ -57,12 +59,16 @@ class AdminController
             return;
         }
 
-        $id = $_POST['id'] ?? 0;
+        $id_solicitud = $_POST['id_solicitud'] ?? 0;
+        $taller_id = $_POST['taller_id'] ?? 0;
 
-        if ($this->solicitudModel->rechazar($id)) {
+        try {
+            $this->solicitudModel->rechazar($id_solicitud);
+            $this->tallerModel->sumarCupo($taller_id);
             echo json_encode(['success' => true]);
-        } else {
-            echo json_encode(['success' => false, 'error' => 'Error al rechazar']);
+
+        } catch (Exception $e) {
+            echo json_encode(['success' => false, 'error' => $e->getMessage()]);
         }
     }
 }

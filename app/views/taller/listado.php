@@ -57,7 +57,11 @@
                                 <td><?= $t['cupo_maximo'] ?></td>
                                 <td><?= $t['cupo_disponible'] ?></td>
                                 <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'usuario'): ?>
-                                    <td><button class="btn btn-secondary">Registrarse</button></td>
+                                    <td><button class="btn btn-success btn-solicitar" 
+                                    data-id="<?= $t['id']?>" data-session="<?= $_SESSION['id']?>"
+                                    data-cupodispo="<?= $t['cupo_disponible'] ?>">
+                                    Solicitar</button>
+                                </td>
                                 <?php endif; ?>
                             </tr>
                         <?php } ?>
@@ -69,5 +73,5 @@
 
 
 </body>
-
+<script src="public/js/taller.js"></script>
 </html>
