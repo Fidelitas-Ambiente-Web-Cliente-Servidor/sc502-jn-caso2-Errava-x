@@ -25,7 +25,7 @@ $(function () {
                         alert(data.message)
                     }
                 });
-
+//Lol
         }
     })
 
